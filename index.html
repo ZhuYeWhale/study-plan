@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>2027—2028 学业规划</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">规</span>
+        <div class="brand-text">
+          <h1>2027—2028 学业规划</h1>
+          <p class="brand-sub">2026-12 起 · 2028 年内</p>
+        </div>
+      </div>
+      <p class="header-motto">目标可以定得很高，但每天的任务必须具体、可完成、可检验。</p>
+      <div class="header-actions">
+        <button class="data-button" id="open-data" type="button" aria-haspopup="dialog">数据</button>
+        <div class="save-indicator" id="save-indicator" role="status" aria-live="polite">
+          <span class="save-dot" aria-hidden="true"></span>
+          <span id="save-text">本机保存</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="主导航">
+    <div class="shell tabbar-inner" role="tablist">
+      <button class="tab is-active" id="tab-focus" type="button" role="tab" aria-selected="true" aria-controls="panel-focus" data-tab="focus">
+        <span class="tab-full">近期关注</span><span class="tab-short">关注</span>
+      </button>
+      <button class="tab" id="tab-timeline" type="button" role="tab" aria-selected="false" aria-controls="panel-timeline" data-tab="timeline">
+        <span class="tab-full">时间线</span><span class="tab-short">时间线</span>
+      </button>
+      <button class="tab" id="tab-tracker" type="button" role="tab" aria-selected="false" aria-controls="panel-tracker" data-tab="tracker">
+        <span class="tab-full">计划追踪</span><span class="tab-short">计划</span>
+      </button>
+      <button class="tab" id="tab-memos" type="button" role="tab" aria-selected="false" aria-controls="panel-memos" data-tab="memos">
+        <span class="tab-full">备忘录</span><span class="tab-short">备忘</span>
+      </button>
+      <button class="tab" id="tab-time" type="button" role="tab" aria-selected="false" aria-controls="panel-time" data-tab="time">
+        <span class="tab-full">时间规划</span><span class="tab-short">时间</span>
+      </button>
+      <button class="tab" id="tab-checkin" type="button" role="tab" aria-selected="false" aria-controls="panel-checkin" data-tab="checkin">
+        <span class="tab-full">每日打卡</span><span class="tab-short">打卡</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="shell main-content" id="main-content">
+    <section class="panel is-active" id="panel-focus" role="tabpanel" aria-labelledby="tab-focus" data-panel="focus" tabindex="0">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">FOCUS</p>
+          <h2>近期关注</h2>
+          <p class="page-sub">自动汇总未开始、准备中、进行中的阶段；已逾期和临近截止的事项排在前面。</p>
+        </div>
+        <p class="page-head-note" id="focus-date"></p>
+      </div>
+
+      <details class="goal-summary" id="goal-summary">
+        <summary>
+          <span>年度目标与优先级</span>
+          <span class="summary-meta"><span id="goal-count">15</span> 项</span>
+        </summary>
+        <div class="goal-groups" id="goal-groups"></div>
+      </details>
+
+      <div class="card focus-toolbar">
+        <div class="filter-row">
+          <span class="filter-label">优先级</span>
+          <div class="chip-group" id="focus-priority-filter" role="group" aria-label="按优先级筛选">
+            <button class="chip is-active" type="button" data-value="all" aria-pressed="true">全部</button>
+            <button class="chip" type="button" data-value="S" aria-pressed="false">S</button>
+            <button class="chip" type="button" data-value="A" aria-pressed="false">A</button>
+            <button class="chip" type="button" data-value="B" aria-pressed="false">B</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">状态</span>
+          <div class="chip-group" id="focus-status-filter" role="group" aria-label="按状态筛选">
+            <button class="chip is-active" type="button" data-value="all" aria-pressed="true">全部</button>
+            <button class="chip" type="button" data-value="未开始" aria-pressed="false">未开始</button>
+            <button class="chip" type="button" data-value="准备中" aria-pressed="false">准备中</button>
+            <button class="chip" type="button" data-value="进行中" aria-pressed="false">进行中</button>
+          </div>
+        </div>
+        <div class="toolbar-foot">
+          <p class="result-count" id="focus-count">正在读取计划…</p>
+          <button class="text-button" id="focus-reset" type="button">重置筛选</button>
+        </div>
+      </div>
+
+      <div class="focus-list" id="focus-list"></div>
+    </section>
+
+    <section class="panel" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline" data-panel="timeline" tabindex="0" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">TIMELINE</p>
+          <h2>时间线</h2>
+          <p class="page-sub">按开始时间排列阶段节点，默认按季度分组；重点考试、报名、投稿和比赛单独标记。</p>
+        </div>
+        <div class="timeline-view">
+          <span class="view-label">分组</span>
+          <div class="segment-group" id="timeline-group-mode" role="group" aria-label="时间线分组方式">
+            <button class="segment is-active" type="button" data-group="quarter" aria-pressed="true">按季度</button>
+            <button class="segment" type="button" data-group="month" aria-pressed="false">按月</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card timeline-toolbar">
+        <div class="filter-row">
+          <span class="filter-label">分类</span>
+          <div class="chip-group" id="timeline-category-filter" role="group" aria-label="按分类筛选时间线">
+            <button class="chip is-active" type="button" data-value="all" aria-pressed="true">全部</button>
+            <button class="chip" type="button" data-value="考研" aria-pressed="false">考研</button>
+            <button class="chip" type="button" data-value="408" aria-pressed="false">408</button>
+            <button class="chip" type="button" data-value="数学" aria-pressed="false">数学</button>
+            <button class="chip" type="button" data-value="英语" aria-pressed="false">英语</button>
+            <button class="chip" type="button" data-value="政治" aria-pressed="false">政治</button>
+            <button class="chip" type="button" data-value="竞赛" aria-pressed="false">竞赛</button>
+            <button class="chip" type="button" data-value="科研" aria-pressed="false">科研</button>
+            <button class="chip" type="button" data-value="GPA" aria-pressed="false">GPA</button>
+            <button class="chip" type="button" data-value="其他" aria-pressed="false">其他</button>
+          </div>
+        </div>
+        <div class="toolbar-foot">
+          <p class="result-count" id="timeline-count">正在读取时间线…</p>
+          <div class="timeline-legend">
+            <span class="legend-dot" aria-hidden="true"></span>
+            <span>重点节点</span>
+            <button class="text-button" id="timeline-reset" type="button">重置分类</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-groups" id="timeline-groups"></div>
+    </section>
+
+    <section class="panel" id="panel-tracker" role="tabpanel" aria-labelledby="tab-tracker" data-panel="tracker" tabindex="0" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">TRACKER</p>
+          <h2>计划追踪</h2>
+          <p class="page-sub">新增、编辑和删除计划；状态只使用五个选项，修改后自动保存到本机。</p>
+        </div>
+        <button class="button primary" id="add-plan" type="button">新增计划</button>
+      </div>
+
+      <div class="card tracker-toolbar">
+        <label class="search-field">
+          <span class="sr-only">按名称搜索计划</span>
+          <input id="tracker-search" type="search" placeholder="搜索计划名称" autocomplete="off">
+        </label>
+        <div class="select-grid">
+          <label class="select-field">
+            <span>分类</span>
+            <select id="tracker-category">
+              <option value="all">全部分类</option>
+              <option value="考研">考研</option>
+              <option value="408">408</option>
+              <option value="数学">数学</option>
+              <option value="英语">英语</option>
+              <option value="政治">政治</option>
+              <option value="竞赛">竞赛</option>
+              <option value="科研">科研</option>
+              <option value="GPA">GPA</option>
+              <option value="其他">其他</option>
+            </select>
+          </label>
+          <label class="select-field">
+            <span>状态</span>
+            <select id="tracker-status">
+              <option value="all">全部状态</option>
+              <option value="未开始">未开始</option>
+              <option value="准备中">准备中</option>
+              <option value="进行中">进行中</option>
+              <option value="已完成">已完成</option>
+              <option value="暂缓">暂缓</option>
+            </select>
+          </label>
+          <label class="select-field">
+            <span>优先级</span>
+            <select id="tracker-priority">
+              <option value="all">全部优先级</option>
+              <option value="S">S</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+            </select>
+          </label>
+          <label class="select-field">
+            <span>排序</span>
+            <select id="tracker-sort">
+              <option value="default">默认排序</option>
+              <option value="start">开始日期</option>
+              <option value="due">截止日期</option>
+              <option value="priority">优先级</option>
+              <option value="name">名称</option>
+            </select>
+          </label>
+        </div>
+        <div class="toolbar-foot">
+          <p class="result-count" id="tracker-count">正在读取计划…</p>
+          <button class="text-button" id="tracker-reset" type="button">清除筛选</button>
+        </div>
+      </div>
+
+      <div class="card tracker-card">
+        <div class="tracker-head" aria-hidden="true">
+          <span>计划</span>
+          <span>分类</span>
+          <span>优先级</span>
+          <span>时间</span>
+          <span>状态</span>
+          <span>操作</span>
+        </div>
+        <div class="tracker-list" id="tracker-list"></div>
+      </div>
+
+      <p class="tracker-note">默认排序：开始日期 → 结束日期 → S/A/B。没有开始日期的计划排在最后；已完成计划保留但降低视觉权重。</p>
+    </section>
+
+    <section class="panel" id="panel-memos" role="tabpanel" aria-labelledby="tab-memos" data-panel="memos" tabindex="0" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">MEMOS</p>
+          <h2>备忘录</h2>
+          <p class="page-sub">按 2027、2028 年四个季度整理；勾选即时保存，自定义条目可以编辑或删除。</p>
+        </div>
+        <p class="page-head-note" id="memo-summary"></p>
+      </div>
+      <div class="memo-years" id="memo-years"></div>
+    </section>
+
+    <section class="panel" id="panel-time" role="tabpanel" aria-labelledby="tab-time" data-panel="time" tabindex="0" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">TIME</p>
+          <h2>时间规划</h2>
+          <p class="page-sub">每周与每日时间预算、普通学习日节奏。修改小时数后自动保存到本机。</p>
+        </div>
+        <p class="page-head-note">普通周约 55—60 小时，按阶段动态调整</p>
+      </div>
+
+      <blockquote class="principle-banner">
+        <p id="time-motto">目标可以定得很高，但每天的任务必须具体、可完成、可检验。</p>
+        <cite>执行原则</cite>
+      </blockquote>
+
+      <div class="budget-grid" id="budget-grid"></div>
+
+      <section class="card schedule-card">
+        <div class="schedule-head">
+          <div>
+            <p class="eyebrow">DAILY RHYTHM</p>
+            <h3 id="schedule-title">普通考研学习日</h3>
+            <p class="schedule-note" id="schedule-note"></p>
+          </div>
+          <button class="button primary" id="copy-schedule" type="button">复制今日时间表</button>
+        </div>
+        <div class="schedule-table" id="schedule-table"></div>
+      </section>
+    </section>
+
+    <section class="panel" id="panel-checkin" role="tabpanel" aria-labelledby="tab-checkin" data-panel="checkin" tabindex="0" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">CHECK-IN</p>
+          <h2>每日打卡</h2>
+          <p class="page-sub">记录当天学了什么、哪里没掌握、下一步要解决什么。同一天重复保存会覆盖旧记录。</p>
+        </div>
+        <p class="page-head-note" id="checkin-summary"></p>
+      </div>
+
+      <div class="checkin-layout">
+        <div class="card checkin-form-card">
+          <div class="checkin-card-head">
+            <div>
+              <p class="eyebrow">DAILY LOG</p>
+              <h3 id="checkin-title">今日记录</h3>
+              <p class="checkin-sub" id="checkin-sub">选择日期后填写；保存即写入本机。</p>
+            </div>
+            <label class="checkin-date-field">
+              <span>日期</span>
+              <input type="date" id="checkin-date">
+            </label>
+          </div>
+
+          <form id="checkin-form" novalidate>
+            <div class="checkin-number-grid" id="checkin-number-fields"></div>
+            <div class="checkin-text-grid" id="checkin-text-fields"></div>
+            <p class="form-error" id="checkin-error" role="alert" hidden></p>
+            <div class="checkin-actions">
+              <button class="button primary" type="submit">保存打卡</button>
+              <button class="button danger-ghost" id="checkin-delete" type="button" hidden>删除当天记录</button>
+              <span class="checkin-save-note" id="checkin-save-note">保存后自动写入本机</span>
+            </div>
+          </form>
+        </div>
+
+        <aside class="checkin-side">
+          <section class="card stats-card">
+            <div class="mini-head">
+              <h3>最近 7 天</h3>
+              <span id="stats-days">暂无记录</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <strong id="stat-hours">0</strong>
+                <span>平均时长</span>
+                <small>小时/天</small>
+              </div>
+              <div class="stat-item">
+                <strong id="stat-completion">0%</strong>
+                <span>平均完成率</span>
+              </div>
+              <div class="stat-item">
+                <strong id="stat-streak">0</strong>
+                <span>连续打卡</span>
+                <small>天</small>
+              </div>
+            </div>
+            <p class="stats-note">只做记录和复盘，不评分、不排名。</p>
+          </section>
+
+          <section class="card history-card">
+            <div class="mini-head">
+              <h3>历史记录</h3>
+              <span id="history-count"></span>
+            </div>
+            <div class="checkin-history" id="checkin-history"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-layer" id="plan-modal" hidden>
+    <div class="modal-backdrop" data-close="modal"></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <form id="plan-form" novalidate>
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow" id="modal-eyebrow">PLAN</p>
+            <h2 id="modal-title">新增计划</h2>
+          </div>
+          <button class="icon-button" type="button" data-close="modal" aria-label="关闭">×</button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="plan-id">
+          <div class="form-grid">
+            <label class="field field-wide">
+              <span>计划名称 <em>*</em></span>
+              <input id="plan-name" type="text" maxlength="80" placeholder="例如：数学一 真题阶段" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>分类</span>
+              <select id="plan-category">
+                <option value="考研">考研</option>
+                <option value="408">408</option>
+                <option value="数学">数学</option>
+                <option value="英语">英语</option>
+                <option value="政治">政治</option>
+                <option value="竞赛">竞赛</option>
+                <option value="科研">科研</option>
+                <option value="GPA">GPA</option>
+                <option value="其他">其他</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>优先级</span>
+              <select id="plan-priority">
+                <option value="S">S · 核心主线</option>
+                <option value="A">A · 重点争取</option>
+                <option value="B">B · 兼顾目标</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>状态</span>
+              <select id="plan-status">
+                <option value="未开始">未开始</option>
+                <option value="准备中">准备中</option>
+                <option value="进行中">进行中</option>
+                <option value="已完成">已完成</option>
+                <option value="暂缓">暂缓</option>
+              </select>
+            </label>
+            <label class="field" id="plan-target-field" hidden>
+              <span>目标值</span>
+              <input id="plan-target" type="text" maxlength="80" placeholder="例如：150 / 国一 / 8.5">
+            </label>
+            <div class="field">
+              <span>开始日期</span>
+              <div class="date-control">
+                <input id="plan-start" type="date" aria-label="开始日期">
+                <label class="month-check"><input id="plan-start-month" type="checkbox"> 仅月份</label>
+              </div>
+            </div>
+            <div class="field">
+              <span>结束日期</span>
+              <div class="date-control">
+                <input id="plan-end" type="date" aria-label="结束日期">
+                <label class="month-check"><input id="plan-end-month" type="checkbox"> 仅月份</label>
+              </div>
+            </div>
+            <div class="field">
+              <span>截止日期</span>
+              <div class="date-control">
+                <input id="plan-due" type="date" aria-label="截止日期">
+                <label class="month-check"><input id="plan-due-month" type="checkbox"> 仅月份</label>
+              </div>
+            </div>
+            <label class="field field-wide">
+              <span>备注</span>
+              <textarea id="plan-note" rows="4" maxlength="600" placeholder="简短记录范围、注意事项或验收标准"></textarea>
+            </label>
+          </div>
+          <p class="form-error" id="plan-form-error" role="alert" hidden></p>
+        </div>
+        <div class="modal-foot">
+          <button class="button danger-ghost" id="plan-delete" type="button" hidden>删除</button>
+          <span class="foot-spacer"></span>
+          <button class="button ghost" type="button" data-close="modal">取消</button>
+          <button class="button primary" type="submit">保存计划</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-layer" id="data-modal" hidden>
+    <div class="modal-backdrop" data-close="data"></div>
+    <div class="modal data-modal" role="dialog" aria-modal="true" aria-labelledby="data-modal-title">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">DATA</p>
+          <h2 id="data-modal-title">数据管理</h2>
+        </div>
+        <button class="icon-button" type="button" data-close="data" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="data-summary" id="data-summary"></div>
+
+        <div class="data-action-grid">
+          <section class="data-action-card">
+            <h3>导出数据</h3>
+            <p>把全部计划、备忘录、预算和打卡记录导出为 JSON 文件。</p>
+            <button class="button ghost" id="export-data" type="button">导出 JSON</button>
+          </section>
+          <section class="data-action-card">
+            <h3>导入数据</h3>
+            <p>选择之前导出的 JSON；导入会覆盖当前浏览器中的全部数据。</p>
+            <button class="button ghost" id="import-data" type="button">选择 JSON</button>
+            <input id="import-file" type="file" accept=".json,application/json" hidden>
+          </section>
+        </div>
+
+        <div class="data-danger-zone">
+          <div>
+            <h3>恢复初始示例数据</h3>
+            <p>清空当前修改并回到内置示例。此操作需要两次确认。</p>
+          </div>
+          <button class="button danger-ghost" id="reset-data" type="button">恢复初始数据</button>
+        </div>
+
+        <p class="form-error" id="data-error" role="alert" hidden></p>
+      </div>
+      <div class="modal-foot">
+        <span class="foot-spacer"></span>
+        <button class="button ghost" type="button" data-close="data">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <p class="noscript">此页面需要启用 JavaScript 才能保存和展示计划。</p>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
